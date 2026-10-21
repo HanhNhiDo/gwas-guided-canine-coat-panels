@@ -1,0 +1,7 @@
+include LICENSE README.md INPUT_FORMAT.md environment.yml config.yaml Dockerfile .dockerignore
+include src/templates/*.yaml
+include resources/PLINK2_BUILD.json resources/requirements-tested.lock.txt resources/README.md
+include run_pipeline.sh run_from_cache.sh reproduce_figures.sh
+recursive-include tests *.py
+exclude MANIFEST.sha256
+recursive-include examples *.py

@@ -1,0 +1,16 @@
+name: dog-coat
+channels: [conda-forge]
+dependencies:
+  - python=3.10.12
+  - pip
+  - pip:
+      - numpy==2.2.6
+      - pandas==2.3.3
+      - scipy==1.15.3
+      - scikit-learn==1.7.2
+      - shap==0.48.0
+      - matplotlib==3.10.7
+      - pyyaml==6.0.3
+      - pytest==8.4.2
+# PLINK2 is installed separately; original build 2.0.0-a.6.33.
+# KING-robust is provided by PLINK2, no separate KING executable is invoked.

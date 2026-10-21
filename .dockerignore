@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!pyproject.toml
+!README.md
+!LICENSE
+!src/
+!src/*.py
+!src/templates/
+!src/templates/*.yaml
+!examples/
+!examples/__init__.py
+!examples/make_synthetic.py
+!resources/
+!resources/requirements-tested.lock.txt

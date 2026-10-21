@@ -1,0 +1,105 @@
+{
+  "input": {
+    "genotype_prefix": "examples/synthetic/genotypes",
+    "phenotype_file": "examples/synthetic/phenotypes.tsv",
+    "covariate_file": "examples/synthetic/covariates.tsv"
+  },
+  "reference": {
+    "genome_build": "CanFam4",
+    "annotation_build": "CanFam4",
+    "annotation_file": "examples/synthetic/reference.gtf",
+    "assembly_report": "examples/synthetic/assembly_report.txt"
+  },
+  "phenotypes": {
+    "target_traits": [
+      "white_or_cream",
+      "black",
+      "red_liver_brown_tan",
+      "yellow",
+      "grey_blue",
+      "single_color"
+    ]
+  },
+  "qc": {
+    "sample_missingness": 0.05,
+    "variant_missingness": 0.05,
+    "maf": 0.01,
+    "mac": 20,
+    "pca_maf": 0.05,
+    "ld_window_kb": 500,
+    "ld_r2": 0.2
+  },
+  "validation": {
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "kinship_threshold": 0.177,
+    "minimum_outer_class_count": 10
+  },
+  "pca": {
+    "components": 10,
+    "approximate": true
+  },
+  "feature_selection": {
+    "distance_kb": 250,
+    "k_grid": [
+      1,
+      5,
+      10,
+      15,
+      20,
+      25,
+      27,
+      30,
+      32,
+      35,
+      37,
+      40,
+      42,
+      44,
+      46,
+      48,
+      49,
+      50
+    ],
+    "macro_auc_tolerance": 0.01,
+    "per_trait_auc_tolerance": 0.03
+  },
+  "random_forest": {
+    "n_estimators": 150,
+    "max_depth": 12,
+    "random_state": 20261017,
+    "n_jobs": 4
+  },
+  "controls": {
+    "number_of_seeds": 20,
+    "sampling_method": "genomewide_v4_corrected"
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "confidence_level": 0.95
+  },
+  "runtime": {
+    "threads": 4,
+    "memory_mb": 2048,
+    "output_dir": "outputs/run",
+    "plink2": "plink2",
+    "min_free_gb": 1,
+    "resume": false
+  },
+  "gwas": {
+    "covariates": [
+      "Age",
+      "PC1",
+      "PC2",
+      "PC3",
+      "PC4",
+      "PC5",
+      "PC6",
+      "PC7",
+      "PC8",
+      "PC9",
+      "PC10"
+    ],
+    "significance_threshold": 5e-08
+  }
+}

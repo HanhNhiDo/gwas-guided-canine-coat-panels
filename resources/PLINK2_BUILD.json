@@ -1,0 +1,7 @@
+{
+  "version": "2.0.0-a.6.33LM AVX2 Intel (28 Feb 2026)",
+  "official_download": "https://s3.amazonaws.com/plink2-assets/alpha6/plink2_linux_avx2_20260228.zip",
+  "binary_sha256": "7f032f941e0de578b4ab3244230fddba870ce2ef266671dac41860de9fd79836",
+  "binary_redistributed_in_source_zip": false,
+  "KING": "PLINK2 built-in KING-robust"
+}

@@ -1,0 +1,16 @@
+outputs/
+.venv/
+.tools/
+__pycache__/
+.pytest_cache/
+*.partial/
+
+.conda-env/
+validation/private/
+
+build/
+dist/
+*.egg-info/
+
+validation/
+mamba*
