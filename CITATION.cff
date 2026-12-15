@@ -21,5 +21,6 @@ keywords:
   - SNP panel selection
   - nested cross-validation
   - random forests
-# Add repository URL, release identifiers, and the article's preferred-citation
-# when those details have been assigned. No placeholder DOI is supplied.
+repository-code: "https://github.com/HanhNhiDo/compact-snp-panels"
+url: "https://github.com/HanhNhiDo/compact-snp-panels"
+# Add the article preferred-citation when publication details are assigned.

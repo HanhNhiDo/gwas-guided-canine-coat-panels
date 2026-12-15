@@ -5,7 +5,7 @@
 - GitHub Actions on Linux amd64 downloaded the published v0.3.0 wheel/source assets, verified release SHA256SUMS, and built Docker from the extracted source package.
 - Container CLI/version, frozen study-plan resources and `pip check` passed. Container-generated synthetic inputs passed validation and complete A/B reranking training.
 - All 360 dogs have complete OOF coverage with disjoint families; 16 saved models reproduce predictions within 1.12e-16 and retain training-only imputation means. K50 predictions agree exactly; signal/scale checks for Elastic Net reranking passed.
-- A separate container resumed all 14 stages without retraining. [Successful workflow](https://github.com/HanhNhiDo/gwas-guided-canine-coat-panels/actions/runs/49478312797); evidence is `research/docker_validation_20261215.json`.
+- A separate container resumed all 14 stages without retraining. [Successful workflow](https://github.com/HanhNhiDo/compact-snp-panels/actions/runs/49478312797); evidence is `research/docker_validation_20261215.json`.
 - Requires x86_64 AVX2. Docker Desktop/ARM emulation and the full original-cohort training were not tested. See [Docker instructions](DOCKER.md).
 
 

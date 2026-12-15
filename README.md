@@ -2,6 +2,12 @@
 
 This repository accompanies **Compact SNP panels for multi-label prediction of canine coat phenotypes: a family-aware nested cross-validation study** by Do Hanh Nhi.
 
+## Figure 1 — Pipeline overview
+
+![Figure 1. Family-aware nested workflow for compact SNP panel selection, including GWAS ordering and Elastic Net reranking.](docs/figures/figure1_pipeline.png)
+
+**Figure 1.** Overview of the analytical workflow for compact SNP panel construction and evaluation. Steps 2–4 are performed within training partitions, with inner validation used to select the configuration. The selected procedure is then refitted on the full outer-training partition before held-out evaluation. This is the figure used in the current manuscript.
+
 ## Current research scope
 
 1. **SNP prioritization:** GWAS ordering (A) versus Elastic Net reranking (B) within the same training-derived candidate pool and at matched marker counts.
@@ -37,7 +43,7 @@ Source data: Darwin’s Ark, [Dryad DOI 10.5061/dryad.83bk3jb4r](https://doi.org
 
 ## Install the packaged release
 
-Download the wheel from [release v0.3.0](https://github.com/HanhNhiDo/gwas-guided-canine-coat-panels/releases/tag/v0.3.0), then install it in a fresh Python 3.10–3.13 environment:
+Download the wheel from [release v0.3.0](https://github.com/HanhNhiDo/compact-snp-panels/releases/tag/v0.3.0), then install it in a fresh Python 3.10–3.13 environment:
 
 ```bash
 python -m pip install dog_coat_pipeline-0.3.0-py3-none-any.whl

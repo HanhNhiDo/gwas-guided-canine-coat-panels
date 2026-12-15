@@ -1,8 +1,8 @@
 # Docker: download, build and run the reranking pipeline
 
-The published v0.3.0 source package was downloaded, checksum-verified, built and run successfully on Linux amd64 on 2026-12-15. [See the successful workflow](https://github.com/HanhNhiDo/gwas-guided-canine-coat-panels/actions/runs/49478312797) and `research/docker_validation_20261215.json` for evidence. This image requires an x86_64 CPU with AVX2; ARM/Apple Silicon emulation was not tested.
+The published v0.3.0 source package was downloaded, checksum-verified, built and run successfully on Linux amd64 on 2026-12-15. [See the successful workflow](https://github.com/HanhNhiDo/compact-snp-panels/actions/runs/49478312797) and `research/docker_validation_20261215.json` for evidence. This image requires an x86_64 CPU with AVX2; ARM/Apple Silicon emulation was not tested.
 
-Install Docker Engine on Linux, or Docker Desktop configured for Linux containers on Windows. Download `dog_coat_pipeline-0.3.0.tar.gz` from [release v0.3.0](https://github.com/HanhNhiDo/gwas-guided-canine-coat-panels/releases/tag/v0.3.0). The image installs Python dependencies and downloads the checksum-pinned PLINK2 binary during build; internet access is required for the build. PLINK2 does not need to be installed on the host.
+Install Docker Engine on Linux, or Docker Desktop configured for Linux containers on Windows. Download `dog_coat_pipeline-0.3.0.tar.gz` from [release v0.3.0](https://github.com/HanhNhiDo/compact-snp-panels/releases/tag/v0.3.0). The image installs Python dependencies and downloads the checksum-pinned PLINK2 binary during build; internet access is required for the build. PLINK2 does not need to be installed on the host.
 
 From the directory containing the downloaded source package:
 

@@ -9,7 +9,7 @@
   "reranking_signal_and_scale_checks": true,
   "date": "2026-12-15",
   "release": "v0.3.0",
-  "workflow_url": "https://github.com/HanhNhiDo/gwas-guided-canine-coat-panels/actions/runs/49478312797",
+  "workflow_url": "https://github.com/HanhNhiDo/compact-snp-panels/actions/runs/49478312797",
   "conclusion": "success",
   "source": "Published source distribution downloaded and SHA256-verified; not a checkout build",
   "platform": "Linux amd64, ubuntu-24.04 GitHub-hosted runner",

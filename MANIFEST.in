@@ -10,3 +10,5 @@ recursive-include src/study_assets *.py *.json *.tsv
 recursive-include research *.py *.json *.tsv *.txt
 recursive-include docs *.md
 include study_config.json pipeline.yaml CHANGELOG.md CITATION.cff
+
+recursive-include docs/figures *.png
