@@ -1,5 +1,14 @@
 # Validation
 
+## Docker release integration (2026-12-15)
+
+- GitHub Actions on Linux amd64 downloaded the published v0.3.0 wheel/source assets, verified release SHA256SUMS, and built Docker from the extracted source package.
+- Container CLI/version, frozen study-plan resources and `pip check` passed. Container-generated synthetic inputs passed validation and complete A/B reranking training.
+- All 360 dogs have complete OOF coverage with disjoint families; 16 saved models reproduce predictions within 1.12e-16 and retain training-only imputation means. K50 predictions agree exactly; signal/scale checks for Elastic Net reranking passed.
+- A separate container resumed all 14 stages without retraining. [Successful workflow](https://github.com/HanhNhiDo/gwas-guided-canine-coat-panels/actions/runs/49478312797); evidence is `research/docker_validation_20261215.json`.
+- Requires x86_64 AVX2. Docker Desktop/ARM emulation and the full original-cohort training were not tested. See [Docker instructions](DOCKER.md).
+
+
 ## Packaged release 0.3.0 (2026-12-15)
 
 - Fresh Python 3.13 environment installed all six core dependencies at the versions pinned in pyproject.toml; `pip check` passed.
@@ -8,7 +17,7 @@
 - Independently reloaded all 16 model bundles: predictions match OOF values within 1.12e-16 and every saved imputation mean matches outer-training data only. A/B K50 probabilities agree exactly.
 - Reranking prioritizes a known synthetic signal over noise and preserves that result after rescaling the signal feature. Resume validates and skips all 14 completed stages.
 - Built wheel from the source distribution, checked packaged resources/configuration/documentation, installed the release wheel and checked CLI initialization outside the source checkout.
-- Source packaging now includes pipeline.yaml and citation metadata. Docker includes study assets and installs core dependencies directly; Docker build/run has not been tested because Docker is unavailable on this machine.
+- Source packaging now includes pipeline.yaml and citation metadata. Docker includes study assets and installs core dependencies directly; Docker was unavailable locally at initial packaging; the subsequent Linux Docker validation above passed.
 - Machine-readable evidence: `research/release_validation_20261215.json`. Original-cohort retraining and independent biological validation were not performed.
 
 

@@ -1,0 +1,22 @@
+{
+  "synthetic_dogs": 360,
+  "saved_models": 16,
+  "prediction_max_error": 1.1102230246251565e-16,
+  "training_only_imputation": true,
+  "family_disjoint": true,
+  "complete_oof": true,
+  "K50_exact_identity": true,
+  "reranking_signal_and_scale_checks": true,
+  "date": "2026-12-15",
+  "release": "v0.3.0",
+  "workflow_url": "https://github.com/HanhNhiDo/gwas-guided-canine-coat-panels/actions/runs/49478312797",
+  "conclusion": "success",
+  "source": "Published source distribution downloaded and SHA256-verified; not a checkout build",
+  "platform": "Linux amd64, ubuntu-24.04 GitHub-hosted runner",
+  "image_base": "python:3.10.12-slim-bookworm",
+  "docker_build": true,
+  "installed_cli": true,
+  "pip_check": true,
+  "validated_resume_stages": 14,
+  "scope": "Synthetic software integration; not independent biological validation. Requires AVX2 x86_64."
+}

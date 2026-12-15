@@ -45,7 +45,7 @@ dog-coat --version
 dog-coat study-init --output pipeline.yaml
 ```
 
-Install PLINK2 separately and set its path in the generated YAML. The release also includes a source distribution with documentation, tests and Dockerfile. To run in Docker, build with `docker build -t dog-coat:0.3.0 .`, then mount your prepared inputs/configuration at `/work` and invoke `study-run --config /work/pipeline.yaml`. Docker uses the core pinned dependencies; SHAP remains an optional legacy extra.
+Install PLINK2 separately and set its path in the generated YAML. The release also includes a source distribution with documentation, tests and Dockerfile. To run in Docker, build with `docker build -t dog-coat:0.3.0 .`, then mount your prepared inputs/configuration at `/work` and invoke `study-run --config /work/pipeline.yaml`. Docker uses the core pinned dependencies; SHAP remains an optional legacy extra. The published source package passed a full synthetic Docker reranking run on Linux amd64, including model checks and resume. See [Docker instructions and validation](docs/DOCKER.md).
 
 ## Run on your own prepared cohort
 
