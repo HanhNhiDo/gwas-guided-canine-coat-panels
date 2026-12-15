@@ -1,0 +1,63 @@
+name: Docker release integration
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release to download and test
+        required: true
+        default: v0.3.0
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: ${{ inputs.tag || github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download published packages and verify checksums
+        run: |
+          mkdir release-package
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --dir release-package --pattern '*.tar.gz' --pattern '*.whl' --pattern SHA256SUMS.txt
+          cd release-package
+          sha256sum --check SHA256SUMS.txt
+          mkdir source
+          tar -xzf dog_coat_pipeline-*.tar.gz -C source --strip-components=1
+      - name: Build image from downloaded source distribution
+        run: |
+          docker version
+          docker build --progress=plain -t dog-coat:test release-package/source 2>&1 | tee docker-build.log
+      - name: Check installed CLI and generate synthetic cohort
+        run: |
+          mkdir docker-work
+          docker run --rm dog-coat:test --version
+          docker run --rm dog-coat:test --help
+          docker run --rm dog-coat:test study-plan > docker-work/study-plan.json
+          docker run --rm --entrypoint python dog-coat:test -m pip check
+          docker run --rm -v "$PWD/docker-work:/work" dog-coat:test study-example --output /work/demo --plink2 /usr/local/bin/plink2
+          docker run --rm -v "$PWD/docker-work:/work" dog-coat:test study-validate --config /work/demo/pipeline.yaml
+      - name: Train A and reranked B in Docker
+        run: |
+          docker run --rm -v "$PWD/docker-work:/work" dog-coat:test study-run --config /work/demo/pipeline.yaml 2>&1 | tee docker-run.log
+      - name: Verify predictions, reranking, training imputation and family separation
+        run: |
+          docker run --rm -v "$PWD/docker-work:/work" -v "$PWD/tests/docker:/checks:ro" --entrypoint python dog-coat:test /checks/verify_run.py /work/demo/results/nested_cv
+      - name: Resume in a new container
+        run: |
+          docker run --rm -v "$PWD/docker-work:/work" dog-coat:test study-run --config /work/demo/pipeline.yaml --resume 2>&1 | tee docker-resume.log
+          test "$(grep -c '^SKIP validated ' docker-resume.log)" -eq 14
+          test "$(grep -c '^RUN ' docker-resume.log)" -eq 0
+      - name: Upload validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-release-validation
+          path: |
+            docker-*.log
+            docker-work/docker_validation.json
+            docker-work/demo/results/nested_cv/evaluation/*.tsv
+            docker-work/demo/results/nested_cv/evaluation/*.json
