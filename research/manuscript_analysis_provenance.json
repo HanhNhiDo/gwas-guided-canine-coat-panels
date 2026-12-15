@@ -1,0 +1,25 @@
+{
+  "source_directory": "D:\\embedded-system-tinyml-robot\\dog_coat_final_prj\\full_study_3repeats_audit_bundle\\full_study_3repeats_20261025",
+  "input_oof_sha256": "5c00399a390438f22b4ea05a5819774779526801a114fc449ec3172186300d08",
+  "code_sha256": "57e80df3c0c7b40347781ef05c4e5ce22fc38f217f6c44558335d5238f2528d7",
+  "bootstrap": {
+    "B": 1000,
+    "seed": 20261017,
+    "unit": "family clusters",
+    "stratification": "none",
+    "ties": "exact weighted AUC and AP groups",
+    "inference": "conditional on fitted predictions"
+  },
+  "additional_analyses": [
+    "paired joint-minus-macro-only contrasts",
+    "post-hoc selection recurrence annotation"
+  ],
+  "unchanged": [
+    "cohort",
+    "splits",
+    "GWAS",
+    "candidate pools",
+    "RF/EN settings",
+    "model predictions"
+  ]
+}

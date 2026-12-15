@@ -7,7 +7,7 @@ import sys
 import yaml
 from .configuration import ALIASES
 
-VERSION='0.1.0'
+VERSION='0.3.0'
 
 def stage_plan(c):
     stages=['qc','relatedness','splits']
@@ -36,7 +36,7 @@ def configuration(a):
     return load_config(a.config,changes+a.overrides)
 
 def parser():
-    p=argparse.ArgumentParser(prog='dog-coat',description='GWAS-guided canine coat panels: reproducible analysis and standalone utilities.')
+    p=argparse.ArgumentParser(prog='dog-coat',description='Portable training: study-init, study-example, study-validate, study-run. Frozen outputs: study-plan, study-check, study-select, study-reproduce. Use COMMAND --help. Historical commands below require --legacy.')
     p.add_argument('--version',action='version',version='%(prog)s '+VERSION)
     p.add_argument('--debug',action='store_true',help='Show traceback on failure (place before command).')
     sub=p.add_subparsers(dest='command',required=True)
@@ -86,12 +86,16 @@ def new_directory(path):
     path.mkdir(parents=True,exist_ok=True)
     return path
 
+def dependency_version(name):
+    try: return importlib.metadata.version(name)
+    except importlib.metadata.PackageNotFoundError: return "not installed"
+
 def provenance(out,a,inputs):
     from .runtime import digest,write_json
     write_json(out/'utility_provenance.json',dict(cli_version=VERSION,command=vars(a),
         input_sha256={str(Path(p).resolve()):digest(p) for p in inputs},
         source_sha256={p.name:digest(p) for p in Path(__file__).parent.glob('*.py')},
-        python=sys.version, dependencies={name:importlib.metadata.version(name) for name in ['numpy','pandas','scipy','scikit-learn','shap','matplotlib','PyYAML']},
+        python=sys.version, dependencies={name:dependency_version(name) for name in ['numpy','pandas','scipy','scikit-learn','shap','matplotlib','PyYAML']},
         scope='Standalone utility; not a full pipeline checkpoint or a new scientific validation.'))
 
 def prediction_archive(path,models,need_families=False):
@@ -228,7 +232,19 @@ def dispatch(a):
     except StageComplete as done:print('STOPPED_SUCCESSFULLY after '+str(done)+'; downstream stages have not been completed.')
 
 def main(argv=None):
-    p=parser();a=p.parse_args(argv)
+    args=list(sys.argv[1:] if argv is None else argv)
+    if args and args[0] in ['study-init','study-example','study-run','study-validate']:
+        from .portable import main as portable_main
+        return portable_main(args)
+    if args and args[0].startswith('study-'):
+        from .study import main as study_main
+        return study_main(args)
+    legacy='--legacy' in args
+    if legacy: args.remove('--legacy')
+    if args and args[0] in ['run','resume','cache','figures'] and not legacy:
+        parser().error('This is the historical M1–M5 training workflow. Use --legacy explicitly; for the current study use study-plan, study-check or study-reproduce.')
+    p=parser();a=p.parse_args(args)
+    if a.command in ["run","resume","cache","figures"] and not legacy: p.error("Historical workflow requires --legacy")
     try:dispatch(a)
     except Exception as error:
         if a.debug:raise

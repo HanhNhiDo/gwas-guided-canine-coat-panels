@@ -191,7 +191,8 @@ def execute(c,mode='full',resume=False,until=None):
         write_json(run.root/'result_summary.json',dict(status='COMPLETED',dataset_samples=len(ph),software=run.versions,method='Corrected reusable method; historical PCA equivalence UNRESOLVED',stages=run.manifests,bootstrap=json.loads((boot/'bootstrap.json').read_text())))
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--config',required=True);ap.add_argument('--check-inputs',action='store_true');ap.add_argument('--dry-run',action='store_true');ap.add_argument('--resume',action='store_true');ap.add_argument('--mode',choices=['full','cache','figures'],default='full');a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--legacy',action='store_true',help='Explicit opt-in to the historical M1–M5 workflow');ap.add_argument('--config',required=True);ap.add_argument('--check-inputs',action='store_true');ap.add_argument('--dry-run',action='store_true');ap.add_argument('--resume',action='store_true');ap.add_argument('--mode',choices=['full','cache','figures'],default='full');a=ap.parse_args()
+    if not a.legacy: ap.error("Historical workflow: add --legacy explicitly; current study uses python -m src.cli study-plan/study-reproduce")
     try:
         c=load_config(a.config)
         if a.check_inputs or a.dry_run:

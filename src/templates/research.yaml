@@ -1,3 +1,4 @@
+# HISTORICAL M1–M5 WORKFLOW ONLY. Current design: study_config.json.
 {
   "input": {
     "genotype_prefix": "data/genotypes",

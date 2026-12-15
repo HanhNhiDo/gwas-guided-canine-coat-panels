@@ -1,0 +1,4 @@
+MC1R_genotype_group	MC1R_marker	MC1R_counted_allele	CBD103_marker	CBD103_counted_allele	n_samples_imputed	n_samples_strictly_observed	n_imputed_from_missing	n_black_positive	black_prevalence_in_group	orig_uncal_mean_signed_shap	recomputed_uncal_mean_signed_shap	diff_signed	orig_uncal_mean_abs_shap	recomputed_uncal_mean_abs_shap	diff_abs	calibrated_mean_signed_shap	calibrated_mean_abs_shap	sensitivity_observed_cal_mean_abs_shap
+0	chr5:64190343:G:C	G	chr16:55474254:C:T	C	282	282	0	62	0.2199	-0.001225	-0.001225	0.0	0.004074	0.004074	0.0	-0.007348	0.024444	0.024444
+1	chr5:64190343:G:C	G	chr16:55474254:C:T	C	751	751	0	429	0.5712	-0.000882	-0.000882	0.0	0.007029	0.007029	0.0	-0.005295	0.042176	0.042176
+2	chr5:64190343:G:C	G	chr16:55474254:C:T	C	891	891	0	566	0.6352	-0.000994	-0.000994	0.0	0.006563	0.006563	0.0	-0.005962	0.039376	0.039376

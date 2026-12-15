@@ -1,3 +1,5 @@
+> This file describes the historical genotype-training interface. For current-study frozen-output inputs and commands see README.md; study_config.json is not a legacy run configuration.
+
 # Input specification
 
 All input paths are configurable and relative to the YAML configuration file unless absolute. JSON-formatted configuration examples are valid YAML. The genotype prefix names three matching `.bed`, `.bim` and `.fam` files. BED must be SNP-major with dimensions matching BIM/FAM. BIM has chromosome, unique ID, genetic distance, positive 1-based position, A1 and A2. Initial support is biallelic canine autosomes 1..38 (optionally `chr`-prefixed); indels are retained when valid. FAM has six PLINK fields. IID must be unique across families; FID is preserved. Do not reorder or replace one member of a PLINK fileset independently.

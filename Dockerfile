@@ -14,12 +14,11 @@ RUN curl -fsSL "$PLINK2_URL" -o /tmp/plink2.zip \
     && rm -rf /tmp/plink2.zip /tmp/plink-download \
     && plink2 --version
 WORKDIR /opt/dog-coat
-COPY resources/requirements-tested.lock.txt resources/requirements-tested.lock.txt
-RUN python -m pip install --no-cache-dir -r resources/requirements-tested.lock.txt
 COPY pyproject.toml README.md LICENSE ./
 COPY src/*.py ./src/
 COPY src/templates/*.yaml ./src/templates/
-RUN python -m pip install --no-cache-dir --no-deps . && dog-coat --version
+COPY src/study_assets/ ./src/study_assets/
+RUN python -m pip install --no-cache-dir . && dog-coat --version
 WORKDIR /work
 ENTRYPOINT ["dog-coat"]
 CMD ["--help"]

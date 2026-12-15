@@ -1,0 +1,16 @@
+repeat	outer_fold	pipeline_A_joint_K	pipeline_A_joint_fallback	pipeline_A_macroonly_K	pipeline_A_macroonly_fallback	pipeline_B_joint_K	pipeline_B_joint_C	pipeline_B_joint_fallback	pipeline_B_macroonly_K	pipeline_B_macroonly_C	pipeline_B_macroonly_fallback	pipeline_A_best_inner_macro_auc	pipeline_B_best_inner_macro_auc	best_c_k20	best_c_k30	best_c_k40	best_c_k50
+1	1	30	False	25	False	27	1.0	False	25	0.1	False	0.75787	0.75287	0.1	1.0	1.0	0.1
+1	2	25	False	25	False	25	1.0	False	25	1.0	False	0.765366	0.761484	0.1	0.1	0.1	0.1
+1	3	30	False	25	False	25	0.1	False	25	0.1	False	0.757986	0.760843	0.1	0.1	0.1	0.1
+1	4	20	False	20	False	25	1.0	False	25	1.0	False	0.745647	0.751415	0.1	0.1	0.1	0.1
+1	5	35	False	25	False	35	0.1	False	35	0.1	False	0.753596	0.75447	0.1	0.1	0.1	0.1
+2	1	25	False	25	False	20	10.0	False	20	10.0	False	0.748523	0.750257	10.0	10.0	1.0	0.1
+2	2	20	False	20	False	25	1.0	False	25	1.0	False	0.748544	0.750567	10.0	10.0	0.1	0.1
+2	3	32	False	32	False	32	1.0	False	25	0.1	False	0.758424	0.760224	1.0	0.1	1.0	0.1
+2	4	27	False	20	False	40	10.0	False	37	0.1	False	0.765891	0.761255	0.1	1.0	10.0	0.1
+2	5	25	False	25	False	32	10.0	False	30	10.0	False	0.757605	0.760085	1.0	10.0	1.0	0.1
+3	1	30	False	25	False	20	1.0	False	20	1.0	False	0.767836	0.76815	1.0	10.0	10.0	0.1
+3	2	20	False	20	False	42	10.0	False	40	0.1	False	0.756208	0.761974	0.1	1.0	0.1	0.1
+3	3	25	False	25	False	30	1.0	False	30	1.0	False	0.76033	0.763483	1.0	1.0	0.1	0.1
+3	4	25	False	20	False	20	10.0	False	20	10.0	False	0.758682	0.760169	10.0	10.0	10.0	0.1
+3	5	27	False	25	False	32	1.0	False	30	10.0	False	0.757129	0.756608	10.0	10.0	0.1	0.1

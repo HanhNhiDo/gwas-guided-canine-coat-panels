@@ -1,0 +1,58 @@
+{
+  "ASIP": {
+    "chrom": "24",
+    "start": 23865404,
+    "end": 23906575,
+    "window": 250000,
+    "locus": "A locus (Agouti)"
+  },
+  "MC1R": {
+    "chrom": "5",
+    "start": 64186690,
+    "end": 64187643,
+    "window": 250000,
+    "locus": "E locus (Extension)"
+  },
+  "CBD103": {
+    "chrom": "16",
+    "start": 55467668,
+    "end": 55469226,
+    "window": 250000,
+    "locus": "K locus (Dominant Black)"
+  },
+  "MITF": {
+    "chrom": "20",
+    "start": 21991588,
+    "end": 22022704,
+    "window": 250000,
+    "locus": "S locus (Piebald/White Spotting)"
+  },
+  "MFSD12": {
+    "chrom": "20",
+    "start": 56252252,
+    "end": 56260682,
+    "window": 250000,
+    "locus": "I locus (Intensity)"
+  },
+  "MLPH": {
+    "chrom": "25",
+    "start": 48403018,
+    "end": 48448746,
+    "window": 250000,
+    "locus": "D locus (Dilute)"
+  },
+  "TYRP1": {
+    "chrom": "11",
+    "start": 33376152,
+    "end": 33394014,
+    "window": 250000,
+    "locus": "B locus (Brown/Chocolate)"
+  },
+  "PMEL": {
+    "chrom": "10",
+    "start": 644259,
+    "end": 651766,
+    "window": 250000,
+    "locus": "M locus (Merle)"
+  }
+}

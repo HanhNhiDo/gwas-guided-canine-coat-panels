@@ -5,3 +5,8 @@ include run_pipeline.sh run_from_cache.sh reproduce_figures.sh
 recursive-include tests *.py
 exclude MANIFEST.sha256
 recursive-include examples *.py
+
+recursive-include src/study_assets *.py *.json *.tsv
+recursive-include research *.py *.json *.tsv *.txt
+recursive-include docs *.md
+include study_config.json pipeline.yaml CHANGELOG.md CITATION.cff

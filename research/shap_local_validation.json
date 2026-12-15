@@ -1,0 +1,88 @@
+{
+  "n_samples": 1924,
+  "n_snps": 30,
+  "positive_class_channels": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11
+  ],
+  "max_additivity_error": 3.858025010572419e-15,
+  "max_export_rounding_difference": 4.990899073308713e-07,
+  "rank_concordance": true,
+  "genotype_checks": {
+    "chr5:64190343:G:C": {
+      "counted_allele": "G",
+      "missing": 0,
+      "observed_dosage_matches_rf": true,
+      "bim_record": [
+        "5",
+        "chr5:64190343:G:C",
+        "0",
+        "64190343",
+        "C",
+        "G"
+      ],
+      "bed_variant_bytes_sha256": "6a305e4d7838cbe76fcae4a510cd13d05a27b13c819c5d3f21cd9872f2819bb0",
+      "source_prefix": "D:\\gr1\\dog_coat_final_prj_full\\publication_notes\\repeated_nested_cv_2026-10-23\\chromosome_source\\chr5"
+    },
+    "chr16:55474254:C:T": {
+      "counted_allele": "C",
+      "missing": 0,
+      "observed_dosage_matches_rf": true,
+      "bim_record": [
+        "16",
+        "chr16:55474254:C:T",
+        "0",
+        "55474254",
+        "T",
+        "C"
+      ],
+      "bed_variant_bytes_sha256": "7d9447a392b94d120dd31588ab108b49bee8184a7759b3ed46bbdf90a4081d52",
+      "source_prefix": "D:\\gr1\\dog_coat_final_prj_full\\publication_notes\\repeated_nested_cv_2026-10-23\\chromosome_source\\chr16"
+    }
+  },
+  "phenotype_sha256": "626a2d8a59601851d2eebe4f2e12ba2be28b06f5677a0fce72428242e7ccb931",
+  "dosage_groups": [
+    {
+      "dosage": 0,
+      "n": 282,
+      "black_positive": 62,
+      "black_prevalence": 0.2198581560283688,
+      "mean_signed_shap": -0.007347608712211711,
+      "mean_abs_shap": 0.024444071514131964,
+      "missing_group_marker": 0,
+      "missing_attributed_marker": 0
+    },
+    {
+      "dosage": 1,
+      "n": 751,
+      "black_positive": 429,
+      "black_prevalence": 0.5712383488681758,
+      "mean_signed_shap": -0.005294509758599208,
+      "mean_abs_shap": 0.04217563924635011,
+      "missing_group_marker": 0,
+      "missing_attributed_marker": 0
+    },
+    {
+      "dosage": 2,
+      "n": 891,
+      "black_positive": 566,
+      "black_prevalence": 0.6352413019079686,
+      "mean_signed_shap": -0.005961703776598728,
+      "mean_abs_shap": 0.039375595538380104,
+      "missing_group_marker": 0,
+      "missing_attributed_marker": 0
+    }
+  ],
+  "relative_group0_reduction_vs_group1": 0.42042202676874985,
+  "versions": {
+    "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+    "numpy": "2.4.3",
+    "pandas": "3.0.1",
+    "matplotlib": "3.10.8"
+  },
+  "scope": "Saved-array validation and two-marker BED extraction; no model refit or functional-genotype assignment."
+}

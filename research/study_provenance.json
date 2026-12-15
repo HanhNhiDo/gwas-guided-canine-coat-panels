@@ -1,0 +1,31 @@
+{
+  "study_title": "Repeated Nested Cross-Validation of Compact SNP Panels for Canine Coat Pigmentation",
+  "bundle_version": "full_study_3repeats_20261025",
+  "generated_timestamp": "2026-10-25T11:00:59+0700",
+  "study_directory": "/media/data3/users/nhidh/dog_coat_nested_cv_study",
+  "cohort_size": 1924,
+  "n_repeats": 3,
+  "outer_folds_per_repeat": 5,
+  "inner_folds_per_outer_fold": 3,
+  "total_scans_completed": 60,
+  "software_environment": {
+    "python_version": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:19:41) [GCC 14.3.0]",
+    "scikit_learn_version": "1.9.0",
+    "numpy_version": "2.4.6",
+    "pandas_version": "3.0.5",
+    "scipy_version": "1.18.0"
+  },
+  "seeds": {
+    "splits_repeat_1": 20261024,
+    "splits_repeat_2": 20261025,
+    "splits_repeat_3": 20261026,
+    "models_and_reranking": 20261017,
+    "cluster_bootstrap": 20261017
+  },
+  "critical_file_hashes": {
+    "config/frozen_design_config.json": "ead1354211b2d61f7a653758d9b6230b8d62630e61e3fe66bb6dd3c9bd7115ca",
+    "data_manifest/cohort_samples_clean.tsv": "5f175193b5ca71f67434c75aec24e63646d2e9eee51e1ee4a43292e5031bc68c",
+    "scripts/03_scan_worker.py": "91a3067ad0f86333703652ab080ff6ae06de9e1c3a8314434c39d9bf16928b0e",
+    "scripts/08_full_3repeats_synthesis.py": "8c15418c9b75547a700e14066ed6532c4f4bb27b6ec27709fa91be19a29e00b6"
+  }
+}

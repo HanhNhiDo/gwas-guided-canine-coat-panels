@@ -1,0 +1,73 @@
+input:
+  genotype_prefix: data/genotypes
+  phenotypes: data/phenotypes.tsv
+  covariates: data/covariates.tsv
+  families: data/families.tsv
+phenotypes:
+  target_traits:
+  - white_or_cream
+  - black
+  - red_liver_brown_tan
+  - yellow
+  - grey_blue
+  - single_color
+runtime:
+  output_dir: results/nested_cv
+  plink2: plink2
+  threads: 4
+  memory_mb: 4096
+cv:
+  repeat_seeds:
+  - 20261024
+  - 20261025
+  - 20261026
+  outer_folds: 5
+  inner_folds: 3
+qc:
+  maf: 0.01
+  mac: 20
+  geno: 0.05
+  pca_maf: 0.05
+  ld_window_kb: 500
+  ld_r2: 0.2
+pca:
+  components: 10
+selection:
+  distance_bp: 250000
+  C_grid:
+  - 0.1
+  - 1.0
+  - 10.0
+  K_grid:
+  - 1
+  - 5
+  - 10
+  - 15
+  - 20
+  - 25
+  - 27
+  - 30
+  - 32
+  - 35
+  - 37
+  - 40
+  - 42
+  - 44
+  - 46
+  - 48
+  - 49
+  - 50
+  fixed_K:
+  - 20
+  - 30
+  - 40
+  - 50
+  macro_tolerance: 0.01
+  trait_tolerance: 0.03
+random_forest:
+  n_estimators: 150
+  max_depth: 12
+  random_state: 20261017
+evaluation:
+  bootstrap_replicates: 1000
+  seed: 20261017

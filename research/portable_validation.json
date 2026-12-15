@@ -1,0 +1,29 @@
+{
+  "synthetic_dogs": 360,
+  "variants": 1520,
+  "scans": 6,
+  "model_bundles": 16,
+  "oof_complete": true,
+  "families_disjoint": true,
+  "K50_equal": true,
+  "saved_models_max_prediction_error": 1.1102230246251565e-16,
+  "training_imputation_verified": true,
+  "software": {
+    "numpy": "2.4.3",
+    "pandas": "3.0.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "pyyaml": "6.0.3",
+    "matplotlib": "3.10.8",
+    "shap": "not installed (optional)",
+    "plink2": "PLINK v2.0.0-a.7.13 AVX2 (15 Oct 2026)",
+    "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+    "king": "PLINK2 built-in KING-robust (--make-king-table)"
+  },
+  "scope": "Reduced synthetic settings; not original-cohort numerical equivalence",
+  "validated_resume_stages": 14,
+  "unit_tests": {
+    "passed": 25,
+    "skipped": 1
+  }
+}

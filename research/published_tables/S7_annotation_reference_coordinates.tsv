@@ -1,0 +1,9 @@
+gene	chrom	start	end	window	locus
+ASIP	24	23865404	23906575	250000	A locus (Agouti)
+MC1R	5	64186690	64187643	250000	E locus (Extension)
+CBD103	16	55467668	55469226	250000	K locus (Dominant Black)
+MITF	20	21991588	22022704	250000	S locus (Piebald/White Spotting)
+MFSD12	20	56252252	56260682	250000	I locus (Intensity)
+MLPH	25	48403018	48448746	250000	D locus (Dilute)
+TYRP1	11	33376152	33394014	250000	B locus (Brown/Chocolate)
+PMEL	10	644259	651766	250000	M locus (Merle)

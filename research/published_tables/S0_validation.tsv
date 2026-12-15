@@ -1,0 +1,4 @@
+repeat	unique_dogs	families	all_1000_draws_valid	weighted_metrics_match_sklearn	duplicated_bootstrap_rows_match_sklearn
+1	1924	1898	True	True	True
+2	1924	1898	True	True	True
+3	1924	1898	True	True	True

@@ -13,7 +13,9 @@ def write_json(path,value):
     tmp=path.with_suffix(path.suffix+'.tmp'); tmp.write_text(json.dumps(value,indent=2,allow_nan=False,default=str)+'\n'); tmp.replace(path)
 
 def versions(plink):
-    v={p:importlib.metadata.version(p) for p in ['numpy','pandas','scikit-learn','scipy','shap','pyyaml','matplotlib']}
+    v={p:importlib.metadata.version(p) for p in ['numpy','pandas','scikit-learn','scipy','pyyaml','matplotlib']}
+    try: v['shap']=importlib.metadata.version('shap')
+    except importlib.metadata.PackageNotFoundError: v['shap']='not installed (optional)'
     r=subprocess.run([plink,'--version'],capture_output=True,text=True,check=True)
     v['plink2']=r.stdout.strip(); v['python']=sys.version
     v['king']='PLINK2 built-in KING-robust (--make-king-table)'
@@ -39,6 +41,11 @@ class Run:
         try: yield
         finally: path.unlink()
     def stage(self,name,action,dependencies=(),inputs=()):
+        if not name or Path(name).name!=name or name in ('.','..'):
+            raise ValueError('Stage name must be a single directory name')
+        for candidate in [self.root/name,self.root/(name+'.partial')]:
+            if candidate.resolve().parent!=self.root:
+                raise ValueError('Stage path escapes output directory')
         identity={'config':self.c,'software':self.versions,'code':self.code,'dependencies':{n:self.manifests[n] for n in dependencies},'inputs':{str(p):digest(p) for p in inputs}}
         key=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
         dest=self.root/name; manifest=dest/'checkpoint.json'
